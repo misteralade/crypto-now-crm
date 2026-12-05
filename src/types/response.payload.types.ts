@@ -94,6 +94,7 @@ export type SearchTransactionsResponse = {
   userType?: 'REGISTERED' | 'GUEST' | 'OTHER';
   walletAddress?: string | null;
   walletNetwork?: string | null;
+  custodialWallet?: { id: string; network: string } | null;
 
   // Relations
   user?: UserResponsePayload;

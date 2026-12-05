@@ -91,8 +91,8 @@ export const SearchSupportedCryptoColumn = (
     className: 'font-medium text-gray-900',
     render: (value, row) => (
       <Fragment>
-        <div className="w-full flex items-center justify-between space-x-3">
-          <div>
+        <div className="flex min-w-24 items-center gap-3">
+          <div className="shrink-0">
             <img
               src={row.logoUrl}
               alt={row.symbol}

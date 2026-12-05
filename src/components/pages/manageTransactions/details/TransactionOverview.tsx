@@ -15,6 +15,7 @@ interface TransactionOverviewProps {
   status: string
   exchangeRateDisplay: string
   confirmationCount?: number
+  network?: string | null
 }
 
 const TransactionOverview = ({
@@ -26,6 +27,7 @@ const TransactionOverview = ({
   exchangeRateDisplay,
   status,
   confirmationCount,
+  network,
 }: TransactionOverviewProps) => {
   return (
     <Fragment>
@@ -45,7 +47,7 @@ const TransactionOverview = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {/* Card 1: Fiat Value */}
           <div className="p-3 rounded-lg bg-slate-50/90 border border-slate-100 flex flex-col justify-between">
             <p className="text-2xs font-semibold text-slate-500 uppercase tracking-wider truncate mb-1">
@@ -80,7 +82,13 @@ const TransactionOverview = ({
             <p className="text-2xs text-slate-400 mt-1">Locked Rate</p>
           </div>
 
-          {/* Card 4: Confirmations or Type */}
+          <div className="min-w-0 p-3 rounded-lg bg-slate-50/90 border border-slate-100 flex flex-col justify-between">
+            <p className="text-2xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Network</p>
+            <p className="text-sm sm:text-base font-bold text-slate-900 break-words">{network || 'Not available'}</p>
+            <p className="text-2xs text-slate-400 mt-1">Crypto network</p>
+          </div>
+
+          {/* Card 5: Confirmations or Type */}
           {type === 'SELL' ? (
             <div className="p-3 rounded-lg bg-slate-50/90 border border-slate-100 flex flex-col justify-between">
               <div className="flex items-center gap-1 text-2xs font-semibold text-slate-500 uppercase tracking-wider truncate mb-1">

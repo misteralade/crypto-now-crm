@@ -102,6 +102,9 @@ const TransactionDetails = () => {
                       : `1 ${transaction.cryptocurrency?.symbol || "CRYPTO"} = ₦ ${formatCompact(Number(transaction.amountFiatNGN || 0) / Number(transaction.amountCrypto), "NGN", 2)}`
                     : "-"}
                 status={transaction.status}
+                network={transaction.type === TRANSACTION_STATUS_SCOPE.SELL
+                  ? transaction.custodialWallet?.network
+                  : transaction.walletNetwork || transaction.userCryptoWallet?.network}
                 confirmationCount={transaction.confirmationCount}
               />
 
