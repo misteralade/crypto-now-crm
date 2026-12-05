@@ -85,6 +85,7 @@ export type SearchTransactionsResponse = {
   userNotes: string;
   internalNotes: string;
   failureReason: string;
+  payoutFailureReason: string | null;
   processedBy: string;
   processedAt: Date;
   usdAmount: number;

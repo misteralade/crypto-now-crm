@@ -409,7 +409,11 @@ export const useTransactionQuery = (options?: UseTransactionQueryOptions) => {
     ) => {
       toast.dismiss()
       if (res?.success) {
-        toast.success(res.message)
+        if (res.data?.warning) {
+          toast.warning(res.data.warning)
+        } else {
+          toast.success(res.message)
+        }
         await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION.SEARCH_TRANSACTIONS] })
         await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION.GET_TRANSACTION_DETAILS] })
         await queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.TRANSACTION.GET_TRANSACTION_DETAILS_PAGE] })

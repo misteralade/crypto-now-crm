@@ -112,6 +112,12 @@ const TransactionDetails = () => {
 
               <TransactionContext transaction={transaction} />
 
+              {transaction.payoutFailureReason && transaction.status !== TRANSACTION_STATUS.COMPLETED && (
+                <DetailCard title="Payout status" icon={<AlertCircle size={16} />}>
+                  <p className="text-sm text-amber-800">{transaction.payoutFailureReason}</p>
+                </DetailCard>
+              )}
+
               <div className="grid gap-5 xl:grid-cols-2">
                 <PaymentAccountDetails type={transaction.type} hasBankAccount={!!transaction.userBankAccount} accountName={transaction.userBankAccount?.accountName} accountNumber={transaction.userBankAccount?.accountNumber} bankName={transaction.userBankAccount?.bank?.name} isDeleted={transaction.userBankAccount?.isDeleted} hasCryptoWallet={!!transaction.userCryptoWallet} walletAddress={transaction.userCryptoWallet?.walletAddress} network={transaction.userCryptoWallet?.network} cryptoName={transaction.cryptocurrency?.name} cryptoSymbol={transaction.cryptocurrency?.symbol} />
               </div>
